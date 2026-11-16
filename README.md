@@ -87,3 +87,10 @@ production data.
 The E-Commerce repository builds the application image used by the AWS production environment.
 
 After the Continuous Integration (CI) workflow successfully validates the application, Packer creates a new Amazon Machine Image (AMI) containing the tested application build. This calls the (CD) workflow from the AWS-Mavencreset repo, which then deploys the new application the EC2 instances in AWS with a rolling deployment style that gradually updates VMs are running the old AMI version.
+
+All website links and platforms:
+AKS - https://aks.mavencrest.shop & https://admin-aks.mavencrest.shop
+K8 on prem - https://k8.mavencrest.shop & https://admink8.mavencrest.shop
+ACA - https://store.az.mavencrest.site & https://admin.az.mavencrest.site
+EC2 - https://store.mavencrest.site & https://stores.mavencrest.site
+AWS Lambda - https://stores.mavencrest.site
