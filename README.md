@@ -2,7 +2,7 @@
 
 A full-stack e-commerce platform built with Next.js, TypeScript, PostgreSQL, and Prisma, consisting of a customer-facing storefront and an administrative application to mange the storefront.
 
-**Live Application:** [https://store.mavencrest.site](https://store.mavencrest.site)
+**Live Application:** [https://stores.mavencrest.site](https://stores.mavencrest.site)
 
 ## Application Architecture
 
