@@ -29,6 +29,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Trivy Repository Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: '.'
+          scanners: vuln,secret,misconfig
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '0'
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -79,6 +89,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and publish container
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -89,3 +100,15 @@ jobs:
             ghcr.io/mohamedkaba4/mavencrest-${{ matrix.app }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+
+      - name: Trivy Container Image Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        env:
+          TRIVY_PLATFORM: linux/arm64
+        with:
+          scan-type: image
+          image-ref: ghcr.io/mohamedkaba4/mavencrest-${{ matrix.app }}@${{ steps.build.outputs.digest }}
+          scanners: vuln,secret
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '0'
